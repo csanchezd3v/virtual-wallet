@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wallet - Login</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { padding: 20px; background-color: #f8f9fa; }
+        .container-custom { max-width: 400px; margin: 60px auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 0 15px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+    <div class="container-custom">
+        <h2 class="text-center mb-4">Inicio de sesión</h2>
+        <form id="loginForm">
+            <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" class="form-control" id="email" placeholder="admin@wallet.com" required>
+            </div>
+            <div class="mb-3">
+                <label for="password" class="form-label">Contraseña</label>
+                <input type="password" class="form-control" id="password" placeholder="1234" required>
+            </div>
+            
+            <div id="loginError" class="alert alert-danger d-none">Credenciales incorrectas</div>
+            
+            <button type="submit" class="btn btn-primary w-100">Iniciar sesión</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const pass = document.getElementById('password').value;
+
+            // Validación
+            if(email === 'admin@wallet.com' && pass === '1234') {
+                // Inicializamos datos si es la primera vez que entra
+                if (!localStorage.getItem('walletBalance')) {
+                    localStorage.setItem('walletBalance', 60000);
+                    localStorage.setItem('walletTransactions', JSON.stringify([{desc: 'Carga Inicial', amount: 60000, type: 'in', date: new Date().toLocaleDateString()}]));
+                    localStorage.setItem('walletContacts', JSON.stringify([
+                        {id: 1, name: 'John Doe', cbu: '000123', alias: 'john.doe', bank: 'ABC Bank'},
+                        {id: 2, name: 'Jane Smith', cbu: '000456', alias: 'jane.smith', bank: 'XYZ Bank'}
+                    ]));
+                }
+                
+                // Redirección real
+                window.location.href = 'menu.html';
+            } else {
+                document.getElementById('loginError').classList.remove('d-none');
+            }
+        });
+    </script>
+</body>
+</html>

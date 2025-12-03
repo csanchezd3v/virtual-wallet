@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wallet - Menú Principal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { padding: 20px; background-color: #f8f9fa; }
+        .container-custom { max-width: 400px; margin: 0 auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 0 15px rgba(0,0,0,0.1); min-height: 80vh; }
+    </style>
+</head>
+<body>
+    <div class="container-custom">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="m-0">Menú Principal</h2>
+            <a href="login.html" class="btn btn-sm btn-outline-danger">Salir</a>
+        </div>
+
+        <div class="card bg-primary text-white mb-4 shadow">
+            <div class="card-body text-center">
+                <label class="opacity-75">Dinero en cuenta:</label>
+                <h1 class="display-4 fw-bold" id="balanceDisplay">$0</h1>
+            </div>
+        </div>
+
+        <div class="d-grid gap-3">
+            <!-- Enlaces con alertas de redirección -->
+            <a href="deposit.html" onclick="alert('Redirigiendo a Depósitos...')" class="btn btn-outline-primary btn-lg">Depositar</a>
+            <a href="sendmoney.html" onclick="alert('Redirigiendo a Enviar Dinero...')" class="btn btn-outline-primary btn-lg">Enviar Dinero</a>
+            <a href="transactions.html" onclick="alert('Redirigiendo a Últimos Movimientos...')" class="btn btn-outline-primary btn-lg">Últimos Movimientos</a>
+        </div>
+    </div>
+
+    <script>
+        // Cargar saldo al iniciar
+        const balance = parseFloat(localStorage.getItem('walletBalance')) || 0;
+        document.getElementById('balanceDisplay').innerText = '$ ' + balance.toLocaleString('es-AR');
+    </script>
+</body>
+</html>
